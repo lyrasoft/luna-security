@@ -15,9 +15,7 @@ use Windwalker\DI\ServiceProviderInterface;
 
 class SecurityPackage extends AbstractPackage implements ServiceProviderInterface
 {
-    public function __construct(protected ApplicationInterface $app)
-    {
-    }
+    public function __construct(protected ApplicationInterface $app) {}
 
     public function register(Container $container): void
     {

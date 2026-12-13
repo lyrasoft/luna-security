@@ -13,7 +13,6 @@ use Stecman\Component\Symfony\Console\BashCompletion\Completion\CompletionAwareI
 use Stecman\Component\Symfony\Console\BashCompletion\CompletionContext;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\ArgvInput;
-use Symfony\Component\Console\Input\ArrayInput;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputDefinition;
 use Symfony\Component\Console\Input\InputOption;
@@ -26,10 +25,7 @@ use Windwalker\Database\DatabaseAdapter;
 use Windwalker\Database\Schema\Ddl\Column;
 use Windwalker\Filesystem\Filesystem;
 use Windwalker\Filesystem\Path;
-use Windwalker\Utilities\Arr;
 use Windwalker\Utilities\Utf8String;
-
-use function Windwalker\ds;
 
 #[CommandWrapper(
     description: 'Export DN Schema to Excel file.'
@@ -38,9 +34,7 @@ class DbExcelCommand implements CommandInterface, CompletionAwareInterface
 {
     private InputDefinition $definition;
 
-    public function __construct(protected DatabaseManager $databaseManager, protected ApplicationInterface $app)
-    {
-    }
+    public function __construct(protected DatabaseManager $databaseManager, protected ApplicationInterface $app) {}
 
     /**
      * configure
@@ -96,7 +90,7 @@ class DbExcelCommand implements CommandInterface, CompletionAwareInterface
      *
      * @param  IOInterface  $io
      *
-     * @return  int Return 0 is success, 1-255 is failure.
+     * @return  int  Return 0 is success, 1-255 is failure.
      */
     public function execute(IOInterface $io): int
     {
@@ -173,7 +167,7 @@ class DbExcelCommand implements CommandInterface, CompletionAwareInterface
                 $query = $db->createQuery();
                 $query->sql(
                     $query->format(
-                        "SHOW FULL COLUMNS FROM %n",
+                        'SHOW FULL COLUMNS FROM %n',
                         $table->tableName
                     )
                 );
@@ -599,9 +593,7 @@ class DbExcelCommand implements CommandInterface, CompletionAwareInterface
         };
     }
 
-    public function completeOptionValues($optionName, CompletionContext $context)
-    {
-    }
+    public function completeOptionValues($optionName, CompletionContext $context) {}
 
     public function completeArgumentValues($argumentName, CompletionContext $context)
     {
@@ -612,7 +604,7 @@ class DbExcelCommand implements CommandInterface, CompletionAwareInterface
             $input = new ArgvInput($words, $this->definition);
 
             $tables = $input->getArgument('tables');
-            $tables = array_filter($tables, fn ($t) => $t !== '');
+            $tables = array_filter($tables, fn($t) => $t !== '');
 
             $conn = $input->getOption('connection') ?: null;
 
