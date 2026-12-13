@@ -263,7 +263,7 @@ class DbExcelCommand implements CommandInterface, CompletionAwareInterface
                         $row->setRowCell('name', $column->columnName);
                         $row->setRowCell('type', $this->getDataTypeValue($column));
                         $row->setRowCell('length', $this->getLengthValue($column));
-                        $row->setRowCell('nullable', $column->getIsNullable() ? 'Allow' : null);
+                        $row->setRowCell('nullable', $this->shouldExportNullable($column) ? 'Allow' : null);
                         $row->setRowCell('signed', $column->getNumericUnsigned() ? 'Unsigned' : null);
                         $row->setRowCell('default', $this->getDefaultValue($column));
                         $row->setRowCell('key', $this->getKeyOptionValue($column));
@@ -291,6 +291,12 @@ class DbExcelCommand implements CommandInterface, CompletionAwareInterface
         }
 
         return $type;
+    }
+
+    protected function shouldExportNullable(Column $column): bool
+    {
+        return $column->getIsNullable()
+            && !in_array($column->getDataType(), ['datetime', 'json'], true);
     }
 
     protected function getLengthValue(Column $column): ?string
