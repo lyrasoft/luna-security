@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Lyrasoft\Security;
 
 use Lyrasoft\Security\Command\DbExcelCommand;
+use Lyrasoft\Security\Command\DbYamlCommand;
 use Lyrasoft\Security\Command\ShowDsnCommand;
 use Windwalker\Core\Application\AppClient;
 use Windwalker\Core\Application\ApplicationInterface;
@@ -25,7 +26,8 @@ class SecurityPackage extends AbstractPackage implements ServiceProviderInterfac
                 [
                     'db:dsn' => ShowDsnCommand::class,
                     'db:excel' => DbExcelCommand::class,
-                ]
+                    'db:yaml' => DbYamlCommand::class,
+                ],
             );
         }
     }
